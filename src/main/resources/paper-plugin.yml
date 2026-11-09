@@ -1,0 +1,14 @@
+name: MobBoost
+version: '1.0.0'
+main: com.mobboost.MobBoostPlugin
+bootstrapper: com.mobboost.MobBoostBootstrap
+api-version: '${paper.api-version}'
+description: Boosts mob spawn rates around chosen players by a per-player factor.
+author: Muse
+permissions:
+  mobboost.admin:
+    description: Manage boosted players and reload MobBoost
+    default: op
+  mobboost.boosted:
+    description: Receives the permission-based spawn boost
+    default: false

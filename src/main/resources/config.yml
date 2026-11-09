@@ -1,0 +1,55 @@
+# MobBoost — per-player mob spawn boosting for Paper 26.3.
+#
+# How it actually increases spawns (not just a cap raise):
+# Vanilla spawning is chunk-based with a mob cap. Raising the cap alone does
+# nothing when spawn attempts are the bottleneck, and extra attempts alone do
+# nothing when the cap is full. MobBoost does both:
+#  1. it duplicates natural (and spawner) spawns near a boosted player, so
+#     the extra mobs are exactly the kinds vanilla would spawn there, and
+#  2. it runs its own extra spawn attempts every tick-interval, bypassing the
+#     vanilla cap but respecting a per-player local cap of
+#     vanilla-cap x multiplier, using vanilla position rules
+#     (>=24 blocks from any player, dark for hostiles, valid floor).
+# A 3x player therefore sees roughly 3x the mobs around them, up to 3x the
+# local cap. Mobs spawned by the plugin despawn like natural mobs.
+
+# Multiplier for players who have the mobboost.boosted permission but no
+# per-player entry below.
+default-multiplier: 2.0
+permission-multiplier: 2.0
+
+# How often the extra-spawn ticker runs (20 ticks = 1 second).
+tick-interval-ticks: 20
+# Extra spawn attempts per second at 2x (i.e. per 1.0 of extra multiplier).
+# 3x therefore runs 24 attempts/second, 2x runs 12.
+base-attempts-per-second: 12
+
+# Spawn attempts happen between min-distance and spawn-radius blocks from
+# the boosted player. Vanilla despawns mobs past 128 blocks, so keep the
+# radius at or below that.
+spawn-radius: 96
+min-distance: 24
+max-distance: 96
+
+# Duplicate vanilla natural spawns / spawner spawns near boosted players.
+duplicate-natural-spawns: true
+duplicate-spawner-spawns: true
+
+# Local soft caps per mob category, multiplied by the player's factor.
+# (Vanilla defaults: MONSTER 70, ANIMAL 10, AMBIENT 15, water 20.)
+caps:
+  MONSTER: 70
+  ANIMAL: 10
+  AMBIENT: 15
+  WATER: 20
+
+# Log a one-line summary of attempts/successes every minute.
+debug: false
+
+# Boosted players, by UUID. Managed with /mobboost add|remove|set, or edit
+# this file directly and run /mobboost reload (or restart the server).
+#   boosted-players:
+#     00000000-0000-0000-0000-000000000000:
+#       multiplier: 3.0
+#       name: ExamplePlayer
+boosted-players: {}
