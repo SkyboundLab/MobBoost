@@ -21,26 +21,19 @@ import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitTask;
 
-/**
- * The two mechanisms that actually raise spawn numbers around a boosted
- * player. Vanilla spawning is per-chunk with a mob cap, so neither a cap
- * raise nor extra attempts alone would do it:
- *
- * 1. Duplication — when vanilla (NATURAL) or a spawner (SPAWNER) spawns a
- *    mob near a boosted player, spawn extra copies of exactly that mob.
- *    Expected extra copies = multiplier - 1, so a 2x player gets exactly
- *    one extra copy per natural spawn, a 3x player two.
- * 2. Supplemental attempts — every tick-interval, run (multiplier - 1) x
- *    base-attempts extra spawn attempts around each boosted player, using
- *    vanilla position rules (>=24 blocks from any player, dark for
- *    hostiles, solid floor, loaded chunk). These bypass the vanilla cap
- *    (Bukkit spawnEntity does not check it) but respect a per-player local
- *    cap of vanilla-cap x multiplier, so numbers stay bounded and the
- *    boost is measurable instead of a runaway flood.
- *
- * Every per-player update is wrapped in its own try/catch: one throwing
- * player must never silently cancel the repeating task.
- */
+// The two mechanisms that raise spawn numbers around a boosted player.
+// Vanilla spawning is per-chunk with a mob cap, so neither a cap raise nor
+// extra attempts alone would do it:
+// 1. Duplication: when vanilla (NATURAL) or a spawner spawns a mob near a
+//    boosted player, spawn extra copies of that mob (expected copies =
+//    multiplier - 1, so 2x gets one extra copy, 3x gets two).
+// 2. Supplemental attempts: every tick-interval, run (multiplier - 1) x
+//    base-attempts extra attempts per boosted player using vanilla position
+//    rules (>=24 blocks from any player, dark for hostiles, solid floor,
+//    loaded chunk). These bypass the vanilla cap (Bukkit spawnEntity does
+//    not check it) but respect a local cap of vanilla-cap x multiplier.
+// Each per-player update is wrapped in try/catch so one throwing player
+// cannot cancel the repeating task.
 public class SpawnBooster implements Listener {
 
     private static final double MIN_PLAYER_DISTANCE_SQ = 24.0 * 24.0;

@@ -1,6 +1,6 @@
-# MobBoost — per-player mob spawn boosting for Paper 26.3.
+# MobBoost: per-player mob spawn boosting for Paper 26.3.
 #
-# How it actually increases spawns (not just a cap raise):
+# How it actually increases spawns:
 # Vanilla spawning is chunk-based with a mob cap. Raising the cap alone does
 # nothing when spawn attempts are the bottleneck, and extra attempts alone do
 # nothing when the cap is full. MobBoost does both:

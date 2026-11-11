@@ -16,20 +16,9 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.SpawnCategory;
 import org.bukkit.entity.Player;
 
-/**
- * Brigadier command tree. Paper plugins cannot use plugin.yml commands or
- * JavaPlugin#getCommand, so everything is registered through the Paper
- * Brigadier registrar (see MobBoostPlugin).
- *
- * /mobboost add <player> [multiplier]    - boost a player (admin)
- * /mobboost remove <player>              - stop boosting a player (admin)
- * /mobboost set <player> <multiplier>    - change a player's factor (admin)
- * /mobboost list                         - all per-player entries (admin)
- * /mobboost info [player]                - effective factor + source
- * /mobboost count [player]               - mobs by category around a player
- * /mobboost reload                       - reload config.yml (admin)
- * /mobboost debug                        - live state + counters (admin)
- */
+// Brigadier command tree (Paper plugins register commands through the Paper
+// registrar, not plugin.yml; see MobBoostPlugin). Subcommands: add, remove,
+// set, list, info, count, reload, debug.
 public class MobBoostCommand {
 
     private final MobBoostPlugin plugin;
@@ -91,10 +80,8 @@ public class MobBoostCommand {
         sender.sendMessage(Component.text(text, color));
     }
 
-    /** Resolve a name (or UUID) to an offline player: online first, then the
-     * server's known-player list. A name that never joined cannot be resolved
-     * to a UUID without a Mojang lookup, so it is rejected with a clear
-     * message instead of storing a wrong (offline-mode) UUID. */
+    // Resolve a name (or UUID) to a player: online first, then known players.
+    // A name that never joined is rejected, never guessed (offline-mode UUIDs would be wrong).
     private OfflinePlayer resolve(CommandContext<CommandSourceStack> ctx) {
         String arg = ctx.getArgument("player", String.class);
         CommandSender sender = ctx.getSource().getSender();

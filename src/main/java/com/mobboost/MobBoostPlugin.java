@@ -5,14 +5,10 @@ import java.util.List;
 import org.bukkit.NamespacedKey;
 import org.bukkit.plugin.java.JavaPlugin;
 
-/**
- * MobBoost — per-player mob spawn boosting for Paper 26.3.
- *
- * Boosted players are chosen three ways (the user asked for a mix):
- * config list, the mobboost.boosted permission, and /mobboost add|set.
- * Each boosted player has their own multiplier (1.0–10.0).
- * See SpawnBooster for how the boost actually raises spawn numbers.
- */
+// Per-player mob spawn boosting. Boosted players come from the config list,
+// the mobboost.boosted permission, or /mobboost add|set. Each has their own
+// multiplier (1.0-10.0). See SpawnBooster for how the boost raises spawn
+// numbers.
 public class MobBoostPlugin extends JavaPlugin {
 
     private BoostConfig boostConfig;

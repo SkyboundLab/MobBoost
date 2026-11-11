@@ -5,12 +5,8 @@ import java.util.Map;
 import java.util.UUID;
 import org.bukkit.entity.Player;
 
-/**
- * Who is boosted and by how much. Resolution order for a player:
- * 1. per-player config/command entry (highest priority),
- * 2. the mobboost.boosted permission (permission-multiplier),
- * 3. not boosted (1.0).
- */
+// Who is boosted and by how much. Resolution order: per-player config/command
+// entry first, then the mobboost.boosted permission, else not boosted (1.0).
 public class BoostManager {
 
     public record Entry(double multiplier, String name) {}

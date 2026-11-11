@@ -5,12 +5,8 @@ import org.bukkit.World;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.SpawnCategory;
 
-/**
- * Biome/dimension-appropriate mob tables for the supplemental spawner.
- * This is a curated approximation of vanilla's spawn lists (no NMS): the
- * duplication path is what guarantees exact vanilla mob types, since it
- * copies whatever vanilla itself just spawned.
- */
+// Biome/dimension-appropriate mob tables for the supplemental spawner.
+// Curated approximation of vanilla's lists (no NMS).
 public class MobPicker {
 
     public enum Kind { SURFACE, CAVE, WATER }

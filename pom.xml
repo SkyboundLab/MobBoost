@@ -14,9 +14,8 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>25</maven.compiler.release>
-    <!-- Target: Paper 26.3, build 244 API (the build on the user's server).
-         The plugin uses only long-standing Bukkit/Paper API, so it also runs
-         on any other 26.3 build. -->
+    <!-- Target: Paper 26.3 build 244 API. Uses only long-standing Bukkit/Paper
+         API, so it also runs on any other 26.3 build. -->
     <paper.version>26.3.build.244-stable</paper.version>
     <paper.api-version>26.3</paper.api-version>
   </properties>
@@ -37,9 +36,8 @@
     </dependency>
   </dependencies>
 
-  <!-- Test variant: same source, compiled against Paper 1.21.8 so the
-       mineflayer bot (which tops out at 26.1 / works on 1.21.8) can drive
-       a live spawn measurement. Build with: mvn -Ptest1218 package -->
+  <!-- Test variant compiled against Paper 1.21.8 for live bot tests.
+       Build with: mvn -Ptest1218 package -->
   <profiles>
     <profile>
       <id>test1218</id>
