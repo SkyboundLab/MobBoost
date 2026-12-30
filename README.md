@@ -1,24 +1,42 @@
 # MobBoost
 
-Boosts mob spawns around chosen players. You set a multiplier from 1x to 10x for each player. Paper 26.3.
+Increases mob spawn rates around selected players. Each player can have a multiplier from **1x to 10x**. Supports Paper 26.3.
 
-Vanilla stops spawning at a per-chunk mob cap. MobBoost copies natural and spawner spawns near a boosted player, so a 3x player gets two extra copies of each spawn. It also runs extra spawn attempts every second: 12 at 2x and 24 at 3x. Those attempts follow vanilla rules: at least 24 blocks from any player, dark for hostiles, solid floor. The cap for each player is the vanilla cap times the multiplier.
+## How it works
 
-## Boost a player
+Minecraft limits natural mob spawns using a per-chunk mob cap. MobBoost increases spawns in two ways:
 
-Add the player to `boosted-players` in `plugins/MobBoost/config.yml` with a multiplier, or run `/mobboost add <player> 3`. The `mobboost.boosted` permission gives `permission-multiplier`, 2x by default. A per-player entry overrides it.
+- **Extra spawns:** Copies natural and spawner-generated mobs near boosted players. For example, a 3x multiplier creates two additional copies of each spawn.
+- **Extra spawn attempts:** Runs additional spawn attempts every second. For example, 2x adds 12 attempts and 3x adds 24.
+
+Extra spawn attempts follow vanilla spawning rules, including player distance, light levels, and valid ground.
+
+Each boosted player also gets a mob cap equal to the vanilla cap multiplied by their boost.
+
+## Boosting players
+
+There are two ways to boost a player:
+
+- **Command:** `/mobboost add <player> 3`
+- **Config:** Add the player and multiplier to `boosted-players` in `plugins/MobBoost/config.yml`.
+
+Players with the `mobboost.boosted` permission automatically receive the configured `permission-multiplier` (2x by default).
+
+A per-player config entry overrides the permission multiplier.
 
 ## Commands
 
-`/mobboost`, or `/mb`. The first three need `mobboost.admin`.
+Use `/mobboost` or `/mb` to access the plugin.
 
-| Command | What it does |
+The first three commands require `mobboost.admin`.
+
+| Command | Description |
 |---|---|
-| `add <player> [multiplier]` | Boost a player |
-| `set <player> <multiplier>` | Change a player's multiplier |
-| `remove <player>` | Remove a player's entry |
-| `list` | List the per-player entries |
-| `info [player]` | Show the effective multiplier and its source |
-| `count [player]` | Count living mobs by category near the player |
-| `reload` | Reload `config.yml` |
-| `debug` | Show version, config, counters and boosted players |
+| `/mb add <player> [multiplier]` | Add a player with an optional multiplier. |
+| `/mb set <player> <multiplier>` | Change a player's multiplier. |
+| `/mb remove <player>` | Remove a player's boost entry. |
+| `/mb list` | List all configured player boosts. |
+| `/mb info [player]` | Show the effective multiplier and its source. |
+| `/mb count [player]` | Count nearby living mobs by category. |
+| `/mb reload` | Reload the configuration. |
+| `/mb debug` | Display the plugin version, configuration, counters, and boosted players. |
